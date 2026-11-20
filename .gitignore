@@ -1,0 +1,9 @@
+__pycache__/
+.coverage
+.coverage.*
+htmlcov/
+output/
+*.aux
+*.fls
+*.log
+*.out

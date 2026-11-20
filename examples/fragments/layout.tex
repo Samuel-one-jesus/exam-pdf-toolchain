@@ -1,0 +1,33 @@
+\section*{中英混排与符号覆盖}
+中文排版 English 2026，数字与标点：① ② ③ ⑳；← → ⇌；✓ ×。
+\subsection*{样式宏验收}
+\bigq{一}{标题占位}{分值占位}
+\lv{占位}{占位}\quad\hard\quad\pts{0}
+
+填空占位：\blank\qquad\blank[5em]
+\ansspace{8mm}
+
+\begin{enumerate}[leftmargin=2em]
+\item 四列选项宽度测试。\par\noindent
+\begin{tabular}{@{}p{0.215\textwidth}p{0.215\textwidth}p{0.215\textwidth}p{0.215\textwidth}@{}}
+A. 占位 & B. 占位 & C. 占位 & D. 占位
+\end{tabular}
+\item 两列选项宽度测试。\par\noindent
+\begin{tabular}{@{}p{0.455\textwidth}p{0.455\textwidth}@{}}
+A. 占位 & B. 占位
+\end{tabular}
+\end{enumerate}
+
+\begin{tipbox}{条件与聚合物语法夹具}
+以下仅为编译器语法测试数据。
+\begin{align*}
+  &\ce{2H2 + O2 ->[\text{高温}] 2H2O}\\
+  &\ce{N2 + 3H2 <=> 2NH3}\\
+  &\ce{Zn - 2e- -> Zn^2+}
+\end{align*}
+聚合物下标置于化学宏外：$\ce{[-CH2-CH2-]}_n$。
+\end{tipbox}
+
+\begin{jx}{跨页解析框样式测试（仅占位文本）}
+\input{fragments/box-filler.tex}
+\end{jx}

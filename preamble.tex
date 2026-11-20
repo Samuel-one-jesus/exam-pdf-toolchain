@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.1cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{longtable,tabularx,array,booktabs}
+\usepackage{titlesec}
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\setmainfont{TeX Gyre Termes}[NFSSFamily=lat]
+\newfontfamily\cjkfont{Noto Serif CJK SC}[NFSSFamily=cjk]
+
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\CJKcls
+\def\setCJKrange#1#2{%
+  \count255=#1\relax
+  \loop
+    \XeTeXcharclass\count255=\CJKcls
+    \ifnum\count255<#2\relax
+    \advance\count255 by 1
+  \repeat
+}
+\setCJKrange{"4E00}{"9FFF}
+\setCJKrange{"3000}{"303F}
+\setCJKrange{"FF00}{"FFEF}
+\setCJKrange{"2460}{"2473}
+\setCJKrange{"2190}{"21FF}
+\setCJKrange{"2713}{"2717}
+
+\XeTeXinterchartoks 0 \CJKcls = {\fontfamily{cjk}\selectfont}
+\XeTeXinterchartoks 4095 \CJKcls = {\fontfamily{cjk}\selectfont}
+\XeTeXinterchartoks \CJKcls 0 = {\fontfamily{lat}\selectfont}
+\XeTeXinterchartoks \CJKcls 4095 = {\fontfamily{lat}\selectfont}
+
+\linespread{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}

@@ -1,0 +1,96 @@
+% Machine-readable authoring interface; preamble.tex/examstyle.tex stay unchanged.
+% Answer macros: {ID}{answer A-D}{exam level A-D}{difficulty 基础/中档/较难}.
+\newcommand{\ExamTotal}[1]{\par\textbf{卷面总分：#1 分}\par}
+\newcommand{\MajorQuestion}[3]{\bigq{#1}{#2}{#3 分}}
+\newcommand{\QuestionPoints}[3]{\par\textbf{#1}\quad\pts{#3}\par}
+\newcommand{\SubquestionPoints}[3]{\par\textbf{#1}\quad\pts{#3}\par}
+\newcommand{\StepPoints}[3]{\par{\small #1 / #2：}\pts{#3}\par}
+\ExplSyntaxOn
+\seq_new:N \l__exam_ids_seq
+\seq_new:N \l__exam_answers_seq
+\seq_new:N \l__exam_levels_seq
+\tl_new:N \l__exam_grid_body_tl
+\int_new:N \l__exam_grid_start_int
+\int_new:N \l__exam_grid_take_int
+\int_new:N \l__exam_grid_remaining_int
+\int_new:N \l__exam_grid_groups_int
+\bool_new:N \l__exam_detail_open_bool
+
+\cs_new_protected:Npn \__exam_grid_row:Nn #1#2
+  {
+    \tl_put_right:Nn \l__exam_grid_body_tl {#2}
+    \int_step_inline:nnnn
+      {\l__exam_grid_start_int} {1}
+      {\l__exam_grid_start_int + \l__exam_grid_take_int - 1}
+      {
+        \tl_put_right:Nx \l__exam_grid_body_tl
+          { & \seq_item:Nn #1 {##1} }
+      }
+    \tl_put_right:Nn \l__exam_grid_body_tl { \\ }
+  }
+\cs_new_protected:Npn \__exam_print_grid:
+  {
+    \int_set:Nn \l__exam_grid_start_int {1}
+    \int_set:Nn \l__exam_grid_remaining_int {\seq_count:N \l__exam_ids_seq}
+    \int_set:Nn \l__exam_grid_groups_int
+      {\int_div_truncate:nn {\l__exam_grid_remaining_int + 9}{10}}
+    \int_while_do:nn {\l__exam_grid_remaining_int > 0}
+      {
+        \int_set:Nn \l__exam_grid_take_int
+          {
+            \int_min:nn {\l__exam_grid_remaining_int}
+              {
+                \int_max:nn {7}
+                  {\int_div_truncate:nn
+                    {\l__exam_grid_remaining_int + \l__exam_grid_groups_int - 1}
+                    {\l__exam_grid_groups_int}}
+              }
+          }
+        \tl_set:Nn \l__exam_grid_body_tl {\toprule}
+        \__exam_grid_row:Nn \l__exam_ids_seq {题号}
+        \tl_put_right:Nn \l__exam_grid_body_tl {\midrule}
+        \__exam_grid_row:Nn \l__exam_answers_seq {答案}
+        \__exam_grid_row:Nn \l__exam_levels_seq {考试水平}
+        \tl_put_right:Nn \l__exam_grid_body_tl {\bottomrule}
+        \par\noindent
+        \begin{tabularx}{\linewidth}
+          {@{}>{\bfseries}l*{\int_use:N\l__exam_grid_take_int}
+            {>{\centering\arraybackslash}X}@{}}
+          \tl_use:N \l__exam_grid_body_tl
+        \end{tabularx}
+        \par\vspace{4pt}
+        \typeout{CHECKMETA~GRID~first=\int_use:N\l__exam_grid_start_int;
+          ~count=\int_use:N\l__exam_grid_take_int}
+        \int_add:Nn \l__exam_grid_start_int {\l__exam_grid_take_int}
+        \int_sub:Nn \l__exam_grid_remaining_int {\l__exam_grid_take_int}
+        \int_decr:N \l__exam_grid_groups_int
+      }
+  }
+
+\NewDocumentEnvironment{answerkey}{}
+  {
+    \section*{答案速查表}
+    \seq_clear:N \l__exam_ids_seq
+    \seq_clear:N \l__exam_answers_seq
+    \seq_clear:N \l__exam_levels_seq
+  }
+  {\__exam_print_grid:}
+\NewDocumentCommand{\AnswerKeyEntry}{mmmm}
+  {
+    \seq_put_right:Nn \l__exam_ids_seq {#1}
+    \seq_put_right:Nn \l__exam_answers_seq {#2}
+    \seq_put_right:Nn \l__exam_levels_seq {#3}
+  }
+\NewDocumentEnvironment{detailedanswers}{}
+  {\section*{详细解析}\bool_set_false:N \l__exam_detail_open_bool}
+  {
+    \bool_if:NT \l__exam_detail_open_bool {\end{jx}}
+    \bool_set_false:N \l__exam_detail_open_bool
+  }
+\NewDocumentCommand{\AnswerDetail}{mmmm}
+  {
+    \bool_if:NT \l__exam_detail_open_bool {\end{jx}}
+    \bool_set_true:N \l__exam_detail_open_bool
+    \begin{jx}{第~#1~题\quad 答案：#2\quad（考试水平~#3；难度~#4）}
+  }
+\ExplSyntaxOff
